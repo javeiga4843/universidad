@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Sitio web oficial de la Universidad Laica Eloy Alfaro de Manabí - Educación superior con calidad, inclusión e innovación">
+  <title>ULEAM – Universidad Laica Eloy Alfaro de Manabí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       VARIABLES CSS Y RESET
+       Colores oficiales ULEAM según sitio web
+    ========================= */
+    :root {
+      /* Colores oficiales ULEAM */
+      --azul-uleam: #0056A6;        /* Azul principal */
+      --azul-oscuro: #003A75;       /* Azul oscuro para hover */
+      --azul-claro: #4A90E2;        /* Azul claro para acentos */
+      --dorado: #FFD700;            /* Dorado de la universidad */
+      --dorado-oscuro: #B8860B;     /* Dorado oscuro */
+      --gris-oscuro: #333333;       /* Texto principal */
+      --gris-medio: #666666;        /* Texto secundario */
+      --gris-claro: #F0F0F0;        /* Fondos claros */
+      --blanco: #FFFFFF;            /* Blanco puro */
+      --rojo-alerta: #D32F2F;       /* Para alertas */
+      --verde-exito: #388E3C;       /* Para confirmaciones */
+      
+      /* Variables de diseño */
+      --espacio-xs: 0.5rem;
+      --espacio-sm: 1rem;
+      --espacio-md: 1.5rem;
+      --espacio-lg: 2rem;
+      --espacio-xl: 3rem;
+      --espacio-xxl: 4rem;
+      
+      --border-radius: 10px;
+      --border-radius-sm: 5px;
+      --box-shadow: 0 4px 15px rgba(0, 86, 166, 0.1);
+      --box-shadow-hover: 0 8px 25px rgba(0, 86, 166, 0.2);
+      --box-shadow-nav: 0 2px 10px rgba(0, 0, 0, 0.1);
+      
+      --fuente-titulos: 'Montserrat', Arial, sans-serif;
+      --fuente-texto: 'Open Sans', Helvetica, sans-serif;
+      
+      --max-width: 1200px;
+      --header-height: 80px;
+      --footer-height: 300px;
+      
+      /* Variables para accesibilidad */
+      --transition-speed: 0.3s;
+    }
+
+    /* Reset moderno */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* =========================
+       ESTILOS BASE Y TIPOGRAFÍA
+    ========================= */
+    body {
+      font-family: var(--fuente-texto);
+      line-height: 1.7;
+      background: linear-gradient(180deg, #f8fafc 0%, var(--blanco) 100%);
+      color: var(--gris-oscuro);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--fuente-titulos);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: var(--espacio-md);
+      color: var(--azul-uleam);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--azul-uleam) 0%, var(--azul-claro) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      position: relative;
+      padding-bottom: var(--espacio-sm);
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--dorado) 0%, var(--azul-uleam) 100%);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      color: var(--azul-oscuro);
+    }
+
+    p {
+      margin-bottom: var(--espacio-sm);
+      color: var(--gris-medio);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--azul-uleam);
+      text-decoration: none;
+      transition: all var(--transition-speed) ease;
+      position: relative;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--azul-oscuro);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--dorado);
+      outline-offset: 3px;
+      border-radius: var(--border-radius-sm);
+    }
+
+    /* Estilos para texto seleccionable con TTS */
+    .tts-highlight {
+      background-color: rgba(255, 215, 0, 0.2);
+      border-radius: 3px;
+      padding: 2px 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .tts-highlight:hover {
+      background-color: rgba(255, 215, 0, 0.4);
+    }
+
+    .tts-highlight.active {
+      background-color: rgba(0, 86, 166, 0.3);
+      animation: pulse 1.5s ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { background-color: rgba(0, 86, 166, 0.3); }
+      50% { background-color: rgba(0, 86, 166, 0.5); }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--border-radius);
+    }
+
+    /* Controles de accesibilidad */
+    .accessibility-tools {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accessibility-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--azul-uleam);
+      color: var(--blanco);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--box-shadow);
+      transition: all var(--transition-speed) ease;
+    }
+
+    .accessibility-btn:hover {
+      background-color: var(--azul-oscuro);
+      transform: scale(1.1);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    .tts-controls {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1001;
+      background: var(--blanco);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: var(--espacio-sm);
+      display: none;
+      flex-direction: column;
+      gap: var(--espacio-xs);
+      max-width: 300px;
+    }
+
+    .tts-controls.active {
+      display: flex;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================
+       LAYOUT Y CONTENEDORES
+    ========================= */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--espacio-md);
+    }
+
+    .section-padding {
+      padding: var(--espacio-xl) 0;
+    }
+
+    /* =========================
+       HEADER Y NAVEGACIÓN
+    ========================= */
+    .main-header {
+      background: linear-gradient(135deg, var(--azul-uleam) 0%, var(--azul-oscuro) 100%);
+      color: var(--blanco);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: var(--box-shadow-nav);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: var(--header-height);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-sm);
+    }
+
+    .logo {
+      font-family: var(--fuente-titulos);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blanco);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+
+    .logo:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .logo::before {
+      content: "🎓";
+      font-size: 1.5rem;
+    }
+
+    /* Menú hamburguesa */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 2px solid var(--blanco);
+      border-radius: var(--border-radius-sm);
+      cursor: pointer;
+      padding: var(--espacio-xs);
+      flex-direction: column;
+      justify-content: space-between;
+      width: 44px;
+      height: 44px;
+      z-index: 1001;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .menu-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--dorado);
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 25px;
+      background-color: var(--blanco);
+      border-radius: 3px;
+      transition: all var(--transition-speed) ease;
+      margin: 0 auto;
+    }
+
+    .menu-toggle.active {
+      border-color: var(--dorado);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* Navegación principal */
+    .main-nav {
+      transition: all var(--transition-speed) ease;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: var(--espacio-lg);
+    }
+
+    .nav-list li {
+      position: relative;
+    }
+
+    .nav-list a {
+      color: var(--blanco);
+      font-weight: 500;
+      padding: var(--espacio-xs) 0;
+      font-size: 1.05rem;
+    }
+
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--dorado);
+      transition: width var(--transition-speed) ease;
+    }
+
+    .nav-list a:hover::after,
+    .nav-list a:focus-visible::after {
+      width: 100%;
+    }
+
+    .nav-list a:hover {
+      color: var(--dorado);
+    }
+
+    /* =========================
+       SECCIÓN HERO
+    ========================= */
+    .hero {
+      background: linear-gradient(rgba(0, 86, 166, 0.9), rgba(0, 58, 117, 0.9)), 
+                  url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+      color: var(--blanco);
+      padding: var(--espacio-xxl) 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 var(--espacio-md);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      color: var(--blanco);
+      background: none;
+      -webkit-text-fill-color: var(--blanco);
+      margin-bottom: var(--espacio-lg);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: var(--espacio-xl);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--espacio-md);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: var(--espacio-xl);
+    }
+
+    /* =========================
+       BOTONES
+    ========================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--espacio-xs);
+      padding: var(--espacio-sm) var(--espacio-xl);
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      border: 2px solid transparent;
+      font-size: 1.05rem;
+      min-height: 50px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--dorado) 0%, var(--dorado-oscuro) 100%);
+      color: var(--azul-oscuro);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: linear-gradient(135deg, #ffed4e 0%, var(--dorado) 100%);
+      transform: translateY(-3px);
+      box-shadow: var(--box-shadow-hover);
+      color: var(--azul-uleam);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--blanco);
+      border-color: var(--blanco);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--blanco);
+      color: var(--azul-uleam);
+      transform: translateY(-3px);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    .btn-icon {
+      font-size: 1.2rem;
+    }
+
+    /* =========================
+       CONTENIDO PRINCIPAL
+    ========================= */
+    main {
+      flex: 1;
+      padding: var(--espacio-xl) 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: var(--espacio-xl);
+    }
+
+    .section-title h2::after {
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--espacio-lg);
+      margin-top: var(--espacio-lg);
+    }
+
+    .card {
+      background-color: var(--blanco);
+      padding: var(--espacio-lg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: all var(--transition-speed) ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-top: 4px solid var(--azul-uleam);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--azul-uleam) 0%, var(--dorado) 100%);
+      opacity: 0;
+      transition: opacity var(--transition-speed) ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      color: var(--azul-uleam);
+      margin-bottom: var(--espacio-md);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.1);
+    }
+
+    .card h3 {
+      margin-bottom: var(--espacio-sm);
+      color: var(--azul-uleam);
+      position: relative;
+      padding-bottom: var(--espacio-xs);
+    }
+
+    .card h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--dorado);
+      transition: width var(--transition-speed) ease;
+    }
+
+    .card:hover h3::after {
+      width: 80px;
+    }
+
+    .card p {
+      flex: 1;
+      margin-bottom: var(--espacio-md);
+      line-height: 1.8;
+    }
+
+    .card-link {
+      margin-top: auto;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+      color: var(--azul-uleam);
+    }
+
+    .card-link::after {
+      content: '→';
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .card-link:hover::after {
+      transform: translateX(5px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+    .main-footer {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-uleam) 100%);
+      color: var(--blanco);
+      padding: var(--espacio-xl) 0 var(--espacio-md);
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--espacio-xl);
+      margin-bottom: var(--espacio-xl);
+    }
+
+    .footer-section h3 {
+      color: var(--dorado);
+      margin-bottom: var(--espacio-md);
+      font-size: 1.3rem;
+      position: relative;
+      padding-bottom: var(--espacio-xs);
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--blanco);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: var(--espacio-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.9);
+      transition: all var(--transition-speed) ease;
+      padding: 2px 0;
+    }
+
+    .footer-section a:hover {
+      color: var(--dorado);
+      transform: translateX(5px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: var(--espacio-md);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       ESTADÍSTICAS
+    ========================= */
+    .stats-section {
+      background: linear-gradient(135deg, var(--gris-claro) 0%, var(--blanco) 100%);
+      border-radius: var(--border-radius);
+      padding: var(--espacio-xl);
+      margin: var(--espacio-xl) 0;
+      box-shadow: var(--box-shadow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--espacio-lg);
+      margin-top: var(--espacio-lg);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: var(--espacio-lg);
+      background: var(--blanco);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: all var(--transition-speed) ease;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--azul-uleam);
+      display: block;
+      margin-bottom: var(--espacio-xs);
+      font-family: var(--fuente-titulos);
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--gris-medio);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* =========================
+       MEDIA QUERIES
+    ========================= */
+
+    /* Tablet (768px - 991px) */
+    @media (max-width: 991px) {
+      :root {
+        --espacio-xl: 2rem;
+        --espacio-xxl: 3rem;
+      }
+
+      .nav-list {
+        gap: var(--espacio-md);
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Móvil (hasta 767px) */
+    @media (max-width: 767px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .main-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, var(--azul-uleam) 0%, var(--azul-oscuro) 100%);
+        padding: var(--espacio-lg);
+        transform: translateX(-100%);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        z-index: 998;
+      }
+
+      .main-nav.active {
+        transform: translateX(0);
+      }
+
+      .nav-list {
+        flex-direction: column;
+        gap: var(--espacio-md);
+      }
+
+      .nav-list a {
+        padding: var(--espacio-sm) 0;
+        display: block;
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-list a::after {
+        display: none;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-md);
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-lg);
+      }
+
+      .accessibility-tools {
+        bottom: 10px;
+        right: 10px;
+      }
+
+      .tts-controls {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+      }
+    }
+
+    /* Móvil pequeño (hasta 480px) */
+    @media (max-width: 480px) {
+      :root {
+        --espacio-md: 1rem;
+        --espacio-lg: 1.5rem;
+        --header-height: 70px;
+      }
+
+      .container {
+        padding: 0 var(--espacio-sm);
+      }
+
+      .card {
+        padding: var(--espacio-md);
+      }
+
+      .hero {
+        padding: var(--espacio-xl) 0;
+      }
+
+      .stat-item {
+        padding: var(--espacio-md);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* =========================
+       ACCESIBILIDAD Y MODO OSCURO
+    ========================= */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: high) {
+      :root {
+        --azul-uleam: #002244;
+        --gris-oscuro: #000000;
+        --gris-medio: #111111;
+      }
+
+      .card {
+        border: 3px solid var(--azul-uleam);
+      }
+
+      .btn {
+        border-width: 3px;
+      }
+    }
+
+    /* Mejora para modo oscuro del sistema */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: linear-gradient(180deg, #121212 0%, #1a1a1a 100%);
+        color: #e0e0e0;
+      }
+
+      .card {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+      }
+
+      .card p {
+        color: #b0b0b0;
+      }
+
+      .stats-section {
+        background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+      }
+
+      :root {
+        --gris-medio: #b0b0b0;
+        --gris-claro: #1a1a1a;
+      }
+
+      .tts-highlight {
+        background-color: rgba(255, 215, 0, 0.3);
+      }
+    }
+
+    /* =========================
+       ESTILOS PARA TTS CONTROLS
+    ========================= */
+    .tts-control-panel {
+      background: var(--blanco);
+      border-radius: var(--border-radius);
+      padding: var(--espacio-md);
+      box-shadow: var(--box-shadow);
+      margin-bottom: var(--espacio-md);
+      border-left: 4px solid var(--dorado);
+    }
+
+    .tts-control-panel h4 {
+      margin-bottom: var(--espacio-sm);
+      color: var(--azul-uleam);
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+
+    .tts-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espacio-sm);
+      align-items: center;
+    }
+
+    .tts-btn {
+      padding: var(--espacio-xs) var(--espacio-sm);
+      background-color: var(--azul-uleam);
+      color: var(--blanco);
+      border: none;
+      border-radius: var(--border-radius-sm);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all var(--transition-speed) ease;
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+
+    .tts-btn:hover {
+      background-color: var(--azul-oscuro);
+      transform: translateY(-2px);
+    }
+
+    .tts-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .tts-speed-control {
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+
+    .tts-speed-control label {
+      font-weight: 500;
+      color: var(--gris-oscuro);
+    }
+
+    .tts-speed-control select {
+      padding: var(--espacio-xs);
+      border-radius: var(--border-radius-sm);
+      border: 2px solid var(--gris-claro);
+      background-color: var(--blanco);
+      color: var(--gris-oscuro);
+      font-family: var(--fuente-texto);
+    }
+
+    .tts-status {
+      margin-top: var(--espacio-sm);
+      padding: var(--espacio-xs) var(--espacio-sm);
+      background-color: var(--gris-claro);
+      border-radius: var(--border-radius-sm);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+
+    .tts-status.active {
+      background-color: rgba(0, 86, 166, 0.1);
+      color: var(--azul-uleam);
+    }
+
+    .voice-selector {
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-xs);
+    }
+  </style>
+</head>
+<body>
+  <!-- Controles de Text-to-Speech -->
+  <div class="tts-controls" id="ttsControls">
+    <div class="tts-control-panel">
+      <h4>🔊 Texto a Voz</h4>
+      <div class="tts-controls-group">
+        <button class="tts-btn" id="playTts" title="Reproducir texto seleccionado">
+          ▶️ Reproducir
+        </button>
+        <button class="tts-btn" id="pauseTts" title="Pausar reproducción" disabled>
+          ⏸️ Pausar
+        </button>
+        <button class="tts-btn" id="stopTts" title="Detener reproducción" disabled>
+          ⏹️ Detener
+        </button>
+      </div>
+      <div class="tts-controls-group">
+        <div class="tts-speed-control">
+          <label for="ttsSpeed">Velocidad:</label>
+          <select id="ttsSpeed">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+        <div class="voice-selector">
+          <label for="ttsVoice">Voz:</label>
+          <select id="ttsVoice"></select>
+        </div>
+      </div>
+      <div class="tts-status" id="ttsStatus">
+        Listo para leer texto
+      </div>
+    </div>
+    <div class="tts-controls-group">
+      <button class="tts-btn" id="closeTts" title="Cerrar controles">
+        ✕ Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- Botones de accesibilidad flotantes -->
+  <div class="accessibility-tools">
+    <button class="accessibility-btn" id="ttsToggle" title="Activar Texto a Voz">
+      🔊
+    </button>
+    <button class="accessibility-btn" id="highContrast" title="Alto Contraste">
+      🌓
+    </button>
+  </div>
+
+  <!-- Skip link para accesibilidad -->
+  <a href="#main-content" class="sr-only">Saltar al contenido principal</a>
+
+  <!-- Header -->
+  <header class="main-header" role="banner">
+    <div class="container header-container">
+      <div class="logo-container">
+        <a href="#" class="logo" aria-label="Universidad Laica Eloy Alfaro de Manabí - Página de inicio">
+          ULEAM
+        </a>
+        <span class="sr-only">Universidad Laica Eloy Alfaro de Manabí</span>
+      </div>
+
+      <!-- Botón menú hamburguesa -->
+      <button class="menu-toggle" aria-label="Menú principal" aria-expanded="false" aria-controls="main-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navegación principal -->
+      <nav id="main-navigation" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link">🏠 Inicio</a></li>
+          <li><a href="#" class="nav-link">🎓 Oferta Académica</a></li>
+          <li><a href="#" class="nav-link">🔬 Investigación</a></li>
+          <li><a href="#" class="nav-link">📰 Noticias</a></li>
+          <li><a href="#" class="nav-link">💻 Campus Virtual</a></li>
+          <li><a href="#" class="nav-link">📞 Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sección Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-content">
+      <h1 id="hero-title">Universidad Laica Eloy Alfaro de Manabí</h1>
+      <p>Institución de <span class="tts-highlight">educación superior</span> comprometida con la <span class="tts-highlight">excelencia académica</span>, la <span class="tts-highlight">inclusión social</span> y la <span class="tts-highlight">innovación tecnológica</span>. Formamos profesionales íntegros para el desarrollo sostenible de la sociedad.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary" aria-label="Ver procesos de admisión para el año 2025">
+          <span class="btn-icon">📝</span> Admisiones 2025
+        </a>
+        <a href="#" class="btn btn-secondary" aria-label="Explorar la oferta académica completa">
+          <span class="btn-icon">🎓</span> Oferta Académica
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main id="main-content" class="container">
+    <section class="section-padding" aria-labelledby="servicios-title">
+      <h2 id="servicios-title" class="section-title">Servicios y Recursos</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📰</div>
+          <h3>Noticias y Eventos</h3>
+          <p>Mantente informado sobre las <span class="tts-highlight">últimas actividades</span> académicas, culturales y administrativas de la universidad. Eventos, seminarios y <span class="tts-highlight">convocatorias</span> importantes.</p>
+          <a href="#" class="card-link" aria-label="Ver todas las noticias y eventos">Ver noticias</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎓</div>
+          <h3>Facultades y Carreras</h3>
+          <p>Descubre nuestra <span class="tts-highlight">amplia oferta académica</span> distribuida en 10 facultades con más de 40 carreras disponibles en <span class="tts-highlight">pregrado y posgrado</span>.</p>
+          <a href="#" class="card-link" aria-label="Explorar facultades y carreras">Ver carreras</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📝</div>
+          <h3>Admisiones</h3>
+          <p>Información completa sobre <span class="tts-highlight">procesos de admisión</span>, requisitos, fechas importantes y formularios de inscripción para <span class="tts-highlight">nuevos estudiantes</span>.</p>
+          <a href="#" class="card-link" aria-label="Información sobre admisiones">Proceso de admisión</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔬</div>
+          <h3>Investigación</h3>
+          <p>Conoce nuestros <span class="tts-highlight">proyectos de investigación</span>, grupos de investigación y publicaciones científicas. Fomentamos la <span class="tts-highlight">investigación aplicada</span>.</p>
+          <a href="#" class="card-link" aria-label="Ver proyectos de investigación">Ver investigación</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">💻</div>
+          <h3>Campus Virtual</h3>
+          <p>Accede a nuestra <span class="tts-highlight">plataforma de educación virtual</span>, recursos digitales y sistemas de gestión académica para <span class="tts-highlight">estudiantes y docentes</span>.</p>
+          <a href="#" class="card-link" aria-label="Acceder al campus virtual">Ingresar al campus</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🏛️</div>
+          <h3>Vinculación</h3>
+          <p>Proyectos de <span class="tts-highlight">vinculación con la sociedad</span>, prácticas preprofesionales y convenios con empresas para el <span class="tts-highlight">desarrollo comunitario</span>.</p>
+          <a href="#" class="card-link" aria-label="Ver proyectos de vinculación">Ver proyectos</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección de estadísticas -->
+    <section class="stats-section" aria-labelledby="estadisticas-title">
+      <h2 id="estadisticas-title" class="section-title">ULEAM en Cifras</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">40+</span>
+          <span class="stat-label">Carreras Universitarias</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15,000+</span>
+          <span class="stat-label">Estudiantes Activos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">800+</span>
+          <span class="stat-label">Docentes Calificados</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Años de Historia</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="container footer-container">
+      <div class="footer-section">
+        <h3>📞 Contacto</h3>
+        <ul>
+          <li><a href="tel:+593512345678">+593 5 1234-5678</a></li>
+          <li><a href="mailto:info@uleam.edu.ec">info@uleam.edu.ec</a></li>
+          <li>📍 Av. Circunvalación - Manta, Ecuador</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>🔗 Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="#">📚 Biblioteca Virtual</a></li>
+          <li><a href="#">💼 Sistema de Gestión</a></li>
+          <li><a href="#">⚖️ Transparencia</a></li>
+          <li><a href="#">👥 Trabaja con Nosotros</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>🌐 Redes Sociales</h3>
+        <ul>
+          <li><a href="#" aria-label="Facebook de ULEAM">📘 Facebook</a></li>
+          <li><a href="#" aria-label="Twitter de ULEAM">🐦 Twitter</a></li>
+          <li><a href="#" aria-label="Instagram de ULEAM">📸 Instagram</a></li>
+          <li><a href="#" aria-label="YouTube de ULEAM">▶️ YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>© 2025 Universidad Laica Eloy Alfaro de Manabí. Todos los derechos reservados.</p>
+      <p>Desarrollado con accesibilidad, responsive design y tecnología de texto a voz.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sistema de Text-to-Speech (TTS)
+    class TextToSpeech {
+      constructor() {
+        this.speech = new SpeechSynthesisUtterance();
+        this.synth = window.speechSynthesis;
+        this.isSpeaking = false;
+        this.isPaused = false;
+        this.selectedText = '';
+        this.highlightedElements = [];
+        
+        // Configuración inicial
+        this.speech.rate = 1;
+        this.speech.pitch = 1;
+        this.speech.volume = 1;
+        this.speech.lang = 'es-ES';
+        
+        this.init();
+      }
+      
+      init() {
+        // Configurar eventos
+        this.speech.onstart = () => {
+          this.isSpeaking = true;
+          this.updateStatus('Reproduciendo...');
+          this.updateButtons(true, true);
+        };
+        
+        this.speech.onend = () => {
+          this.isSpeaking = false;
+          this.isPaused = false;
+          this.updateStatus('Reproducción finalizada');
+          this.updateButtons(false, false);
+          this.clearHighlights();
+        };
+        
+        this.speech.onpause = () => {
+          this.isPaused = true;
+          this.updateStatus('Pausado');
+        };
+        
+        this.speech.onresume = () => {
+          this.isPaused = false;
+          this.updateStatus('Reproduciendo...');
+        };
+        
+        this.speech.onerror = (event) => {
+          console.error('Error en TTS:', event);
+          this.updateStatus('Error en la reproducción');
+          this.updateButtons(false, false);
+        };
+        
+        // Configurar controles de la interfaz
+        this.setupControls();
+        this.setupTextSelection();
+      }
+      
+      setupControls() {
+        // Botones de control
+        document.getElementById('playTts').addEventListener('click', () => this.play());
+        document.getElementById('pauseTts').addEventListener('click', () => this.pause());
+        document.getElementById('stopTts').addEventListener('click', () => this.stop());
+        document.getElementById('closeTts').addEventListener('click', () => this.hideControls());
+        document.getElementById('ttsToggle').addEventListener('click', () => this.toggleControls());
+        document.getElementById('highContrast').addEventListener('click', () => this.toggleHighContrast());
+        
+        // Control de velocidad
+        document.getElementById('ttsSpeed').addEventListener('change', (e) => {
+          this.speech.rate = parseFloat(e.target.value);
+          if (this.isSpeaking && !this.isPaused) {
+            this.synth.cancel();
+            this.play();
+          }
+        });
+        
+        // Cargar voces disponibles
+        this.loadVoices();
+        speechSynthesis.addEventListener('voiceschanged', () => this.loadVoices());
+      }
+      
+      loadVoices() {
+        const voices = this.synth.getVoices();
+        const voiceSelect = document.getElementById('ttsVoice');
+        voiceSelect.innerHTML = '';
+        
+        voices.forEach(voice => {
+          if (voice.lang.includes('es')) {
+            const option = document.createElement('option');
+            option.value = voice.name;
+            option.textContent = `${voice.name} (${voice.lang})`;
+            if (voice.default) {
+              option.selected = true;
+              this.speech.voice = voice;
+            }
+            voiceSelect.appendChild(option);
+          }
+        });
+        
+        voiceSelect.addEventListener('change', (e) => {
+          const selectedVoice = voices.find(voice => voice.name === e.target.value);
+          if (selectedVoice) {
+            this.speech.voice = selectedVoice;
+          }
+        });
+      }
+      
+      setupTextSelection() {
+        // Escuchar selección de texto
+        document.addEventListener('mouseup', (e) => {
+          const selection = window.getSelection();
+          const selectedText = selection.toString().trim();
+          
+          if (selectedText.length > 0 && selectedText.length < 1000) {
+            this.selectedText = selectedText;
+            this.updateStatus(`Texto seleccionado (${selectedText.length} caracteres)`);
+          }
+        });
+        
+        // Escuchar clic en elementos con clase tts-highlight
+        document.addEventListener('click', (e) => {
+          if (e.target.classList.contains('tts-highlight')) {
+            e.preventDefault();
+            this.selectedText = e.target.textContent;
+            this.play();
+          }
+        });
+      }
+      
+      play() {
+        if (this.isPaused) {
+          this.synth.resume();
+          return;
+        }
+        
+        if (!this.selectedText) {
+          this.updateStatus('Por favor, selecciona texto para reproducir');
+          return;
+        }
+        
+        // Detener cualquier reproducción actual
+        this.synth.cancel();
+        
+        // Configurar y reproducir
+        this.speech.text = this.selectedText;
+        this.synth.speak(this.speech);
+        
+        // Resaltar texto que se está leyendo
+        this.highlightText(this.selectedText);
+      }
+      
+      pause() {
+        if (this.isSpeaking && !this.isPaused) {
+          this.synth.pause();
+        }
+      }
+      
+      stop() {
+        this.synth.cancel();
+        this.isSpeaking = false;
+        this.isPaused = false;
+        this.updateStatus('Reproducción detenida');
+        this.updateButtons(false, false);
+        this.clearHighlights();
+      }
+      
+      updateStatus(message) {
+        const statusElement = document.getElementById('ttsStatus');
+        statusElement.textContent = message;
+        
+        if (message.includes('Reproduciendo')) {
+          statusElement.classList.add('active');
+        } else {
+          statusElement.classList.remove('active');
+        }
+      }
+      
+      updateButtons(isPlaying, canPause) {
+        const playBtn = document.getElementById('playTts');
+        const pauseBtn = document.getElementById('pauseTts');
+        const stopBtn = document.getElementById('stopTts');
+        
+        pauseBtn.disabled = !canPause;
+        stopBtn.disabled = !isPlaying;
+        
+        if (this.isPaused) {
+          playBtn.innerHTML = '▶️ Reanudar';
+        } else {
+          playBtn.innerHTML = '▶️ Reproducir';
+        }
+      }
+      
+      highlightText(text) {
+        this.clearHighlights();
+        
+        // Buscar y resaltar el texto en la página
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+          null,
+          false
+        );
+        
+        let node;
+        while (node = walker.nextNode()) {
+          if (node.textContent.includes(text)) {
+            const span = document.createElement('span');
+            span.className = 'tts-highlight active';
+            span.textContent = text;
+            
+            const range = document.createRange();
+            const startIndex = node.textContent.indexOf(text);
+            range.setStart(node, startIndex);
+            range.setEnd(node, startIndex + text.length);
+            
+            range.deleteContents();
+            range.insertNode(span);
+            
+            this.highlightedElements.push(span);
+            
+            // Scroll al elemento resaltado
+            span.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+      
+      clearHighlights() {
+        this.highlightedElements.forEach(element => {
+          if (element.parentNode) {
+            const text = element.textContent;
+            element.parentNode.replaceChild(document.createTextNode(text), element);
+          }
+        });
+        this.highlightedElements = [];
+      }
+      
+      showControls() {
+        document.getElementById('ttsControls').classList.add('active');
+      }
+      
+      hideControls() {
+        document.getElementById('ttsControls').classList.remove('active');
+      }
+      
+      toggleControls() {
+        const controls = document.getElementById('ttsControls');
+        if (controls.classList.contains('active')) {
+          this.hideControls();
+        } else {
+          this.showControls();
+        }
+      }
+      
+      toggleHighContrast() {
+        document.body.classList.toggle('high-contrast');
+        const isHighContrast = document.body.classList.contains('high-contrast');
+        localStorage.setItem('highContrast', isHighContrast);
+        this.updateStatus(isHighContrast ? 'Alto contraste activado' : 'Alto contraste desactivado');
+      }
+    }
+    
+    // JavaScript para el menú hamburguesa
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const mainNav = document.querySelector('.main-nav');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      // Inicializar TTS
+      window.tts = new TextToSpeech();
+      
+      // Verificar preferencia de alto contraste
+      if (localStorage.getItem('highContrast') === 'true') {
+        document.body.classList.add('high-contrast');
+      }
+      
+      // Toggle del menú móvil
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function() {
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', !isExpanded);
+          this.classList.toggle('active');
+          mainNav.classList.toggle('active');
+          
+          // Prevenir scroll del body cuando el menú está abierto
+          document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Cerrar menú al hacer clic en enlace
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            document.body.style.overflow = '';
+          });
+        });
+        
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (event) => {
+          if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        });
+        
+        // Manejar tecla Escape
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            document.body.style.overflow = '';
+            menuToggle.focus();
+            
+            // También cerrar controles TTS si están abiertos
+            document.getElementById('ttsControls').classList.remove('active');
+          }
+        });
+      }
+      
+      // Mejorar accesibilidad del teclado
+      navLinks.forEach(link => {
+        link.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            link.click();
+          }
+        });
+      });
+      
+      // Detectar preferencias de movimiento reducido
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      
+      if (prefersReducedMotion.matches) {
+        // Deshabilitar animaciones si el usuario prefiere movimiento reducido
+        document.documentElement.style.setProperty('--transition-speed', '0.01s');
+      }
+      
+      // Añadir atajo de teclado para TTS (Alt + T)
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey && event.key === 't') {
+          event.preventDefault();
+          window.tts.toggleControls();
+        }
+      });
+      
+      // Mensaje inicial
+      console.log('Sitio ULEAM cargado con Text-to-Speech activado');
+      console.log('Selecciona cualquier texto y haz clic en el botón 🔊 para escucharlo');
+      console.log('Atajo de teclado: Alt + T para mostrar/ocultar controles de TTS');
+    });
+  </script>
+</body>
+</html>
